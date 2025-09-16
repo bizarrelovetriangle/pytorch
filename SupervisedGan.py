@@ -244,27 +244,22 @@ def learn(discriminator, generator, dLosses, gLosses):
 
 				with torch.no_grad():
 					def saveImages(type, images):
+						imagesUnnorm = images.detach().cpu() / 2 + 0.5
 						imagesPath = intermediateDataPath / f'{epoch}_{i}_{type}.png'
-						imageCollection = torchvision.utils.make_grid(images, 4)
+						imageCollection = torchvision.utils.make_grid(imagesUnnorm, 4)
 						torchvision.utils.save_image(imageCollection, imagesPath)
 						print(f'intermediate images are stored as \'{imagesPath}\'')
-		
-					stdRandomImages = generator(
-						torch.randn(8, latentSize, device=device),
-						attributes[:8]).detach().cpu() / 2 + 0.5
-					saveImages('stdrand', stdRandomImages)
-					
-					fullyRandomImages = generator(
-						torch.randn(8, latentSize, device=device),
-						torch.randn(8, attributesSize, device=device)).detach().cpu() / 2 + 0.5
-					saveImages('fullyrand', fullyRandomImages)
+
+					latent = torch.randn(8, latentSize, device=device)
 
 					#attributeFilters = ['Male', 'Big_Lips', 'Chubby', 'Attractive', 'Young']
-					attractiveAttributes = torch.tensor([0., 1., 1., 1., 1.], device=device).repeat(8, 1)
-					attractiveRandomImages = generator(
-						torch.randn(8, latentSize, device=device),
-						attractiveAttributes).detach().cpu() / 2 + 0.5
-					saveImages('attractiverand', attractiveRandomImages)
+					maleAttributes = torch.tensor([0., 1., 1., 1., 1.], device=device).repeat(8, 1)
+					attractiveRandomImages = generator(latent, maleAttributes)
+					saveImages('femalerand', attractiveRandomImages)
+
+					femaleAttributes = torch.tensor([1., 0., 0., 0., 0.], device=device).repeat(8, 1)
+					attractiveRandomImages = generator(latent, femaleAttributes)
+					saveImages('malerand', attractiveRandomImages)
 
 		if epoch % 5 == 0:
 			Common.save_integer_list(dLosses, currentModelsPath / "dLosses.list")
