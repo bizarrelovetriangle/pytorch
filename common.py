@@ -56,6 +56,13 @@ class Common:
 			nn.init.normal_(m.weight.data, 1.0, 0.02)
 			nn.init.constant_(m.bias.data, 0)
 
+	def saveImages(outputPath, images):
+		imagesUnnorm = images.detach().cpu() / 2 + 0.5
+		imagesPath = outputPath
+		imageCollection = torchvision.utils.make_grid(imagesUnnorm, 4)
+		torchvision.utils.save_image(imageCollection, imagesPath)
+		print(f'intermediate images are stored as \'{imagesPath}\'')
+
 	def showupGan(outputPath, loadPath, generator, latentSize):
 		generator.load_state_dict(torch.load(loadPath / 'generator.pth', weights_only=True))
 		print(f'loaded from {loadPath}')
