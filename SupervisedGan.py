@@ -173,9 +173,9 @@ class Generator(nn.Module):
 		return completeRGB
 
 def learn(discriminator, generator, dLosses, gLosses):
-	discriminator.load_state_dict(torch.load(modelLoadPath / 'discriminator.pth', weights_only=True), strict=False)
-	generator.load_state_dict(torch.load(modelLoadPath / 'generator.pth', weights_only=True), strict=False)
-	print(f'loaded from {modelLoadPath}')
+	# discriminator.load_state_dict(torch.load(modelLoadPath / 'discriminator.pth', weights_only=True), strict=False)
+	# generator.load_state_dict(torch.load(modelLoadPath / 'generator.pth', weights_only=True), strict=False)
+	# print(f'loaded from {modelLoadPath}')
 
 	# Male Big_Lips Chubby Attractive Young
 	attributeLabels = pd.read_csv(attributeLabelsPath, sep=r'\s+', header=1)
@@ -313,7 +313,7 @@ if __name__ == '__main__':
 	gLosses = []
 	dLosses = []
 
-	train = 0
+	train = 4
 
 	if train == 0:
 		learn(discriminator, generator, dLosses, gLosses)
